@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuperRare-Inspired Navbar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        /* Import futuristic font */
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        body {
+            background-color: #111;
+            color: #fff;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #000;
+            padding: 15px 20px;
+            border-bottom: 2px solid #B69B0B;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #FFD700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 8px;
+        }
+
+        .search-box {
+            background: #222;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            color: #fff;
+            width: 100%;
+            max-width: 250px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            transition: max-height 0.5s ease-in-out;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #E3E3E3;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #FFD700;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: #FFD700;
+            font-size: 20px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(20deg);
+        }
+
+        .connect-btn {
+            background: #FFD700;
+            color: #111;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .connect-btn:hover {
+            background: #FFC700;
+        }
+
+        /* Mobile Styles */
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 24px;
+            color: #FFD700;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: flex;
+                flex-direction: column;
+                background: #000;
+                position: absolute;
+                top: 60px;
+                right: 20px;
+                width: 200px;
+                padding: 10px;
+                border-radius: 5px;
+                border: 1px solid #FFD700;
+                max-height: 0;
+                overflow: hidden;
+            }
+
+            .nav-links.active {
+                max-height: 300px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .search-box {
+                width: 180px;
+            }
+        }
+
+        /* Gold Theme */
+        body.gold-theme {
+            background-color: #222;
+            color: #FFD700;
+        }
+
+        body.gold-theme .navbar {
+            background: #333;
+            border-bottom: 2px solid #FFD700;
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <i class="fas fa-gem"></i> NFTDRAWS
+        </div>
+        <input type="text" class="search-box" placeholder="Search SuperRare">
+        <nav class="nav-links">
+            <a href="#">Artists</a>
+            <a href="#">Explore</a>
+            <a href="#">Feed</a>
+            <a href="#">Trending</a>
+            <a href="#">Curation ▼</a>
+        </nav>
+        <button class="theme-toggle"><i class="fas fa-moon"></i></button>
+        <button class="connect-btn">Connect</button>
+        <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+    </header>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.querySelector(".menu-toggle");
+        const navLinks = document.querySelector(".nav-links");
+
+        menuToggle.addEventListener("click", () => {
+            navLinks.classList.toggle("active");
+        });
+
+        // Theme Toggle
+        const themeToggle = document.querySelector(".theme-toggle");
+        const body = document.body;
+
+        // Check saved theme
+        if (localStorage.getItem("theme") === "gold") {
+            body.classList.add("gold-theme");
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+
+        themeToggle.addEventListener("click", () => {
+            body.classList.toggle("gold-theme");
+            if (body.classList.contains("gold-theme")) {
+                localStorage.setItem("theme", "gold");
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+                localStorage.removeItem("theme");
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+        });
+    </script>
+</body>
+</html>
